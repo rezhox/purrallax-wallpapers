@@ -1,0 +1,45 @@
+name: Submit Wallpaper
+description: Submit a static, depth-parallax, or video wallpaper for review.
+title: "[Wallpaper]: "
+labels: ["submission"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Kyoto rain
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - static
+        - parallax
+        - video
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Wallpaper file
+      description: Drag and drop your image (.webp, .png, .jpg, .ppm) or video (.mp4, .mkv, .webm) here so GitHub inserts an HTTPS attachment link. Max 200 MB.
+    validations:
+      required: true
+  - type: textarea
+    id: depth
+    attributes:
+      label: Depth map (Parallax only)
+      description: Optional grayscale depth map (.pgm, .png). Leave blank for static or video wallpapers.
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: I own the rights or have permission to share this wallpaper publicly.
+          required: true
+        - label: This submission contains no executable code or scripts.
+          required: true
