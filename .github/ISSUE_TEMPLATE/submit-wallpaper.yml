@@ -1,5 +1,5 @@
 name: Submit Wallpaper
-description: Submit a static, depth-parallax, or video wallpaper for review.
+description: Submit a static or video wallpaper for review.
 title: "[Wallpaper]: "
 labels: ["submission"]
 body:
@@ -16,7 +16,6 @@ body:
       label: Type
       options:
         - static
-        - parallax
         - video
     validations:
       required: true
@@ -27,13 +26,6 @@ body:
       description: Drag and drop your image (.webp, .png, .jpg, .ppm) or video (.mp4, .mkv, .webm) here so GitHub inserts an HTTPS attachment link. Max 200 MB.
     validations:
       required: true
-  - type: textarea
-    id: depth
-    attributes:
-      label: Depth map (Parallax only)
-      description: Optional grayscale depth map (.pgm, .png). Leave blank for static or video wallpapers.
-    validations:
-      required: false
   - type: checkboxes
     id: terms
     attributes:

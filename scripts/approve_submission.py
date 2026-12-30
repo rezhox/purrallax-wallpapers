@@ -209,6 +209,29 @@ def probe_media(media_path: Path, kind: str) -> dict:
     return meta
 
 
+def make_preview_sprite(media_path: Path, sprite_path: Path, kind: str, frames: int = 12, fw: int = 384, fh: int = 240) -> bool:
+    if kind != "video":
+        return False
+    sprite_path.parent.mkdir(parents=True, exist_ok=True)
+    dur = 0.0
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(media_path)],
+            timeout=15, stderr=subprocess.DEVNULL, text=True,
+        ).strip()
+        dur = float(out) if out else 0.0
+    except Exception:
+        dur = 0.0
+    fps = (frames / dur) if dur > 0.5 else 2.0
+    vf = f"fps={fps:.4f},scale={fw}:{fh}:force_original_aspect_ratio=increase,crop={fw}:{fh},tile={frames}x1"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(media_path), "-frames:v", "1", "-vf", vf, "-q:v", "6", str(sprite_path)]
+    try:
+        subprocess.run(cmd, check=True, timeout=60)
+        return sprite_path.is_file()
+    except Exception:
+        return False
+
+
 def sha256_hex(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -256,6 +279,8 @@ def build_entry(
 
     thumb_rel = f"thumbs/{wid}.jpg"
     make_thumbnail(media_file, thumbs_dir / f"{wid}.jpg", kind)
+    preview_rel = f"thumbs/{wid}-preview.jpg"
+    has_preview = make_preview_sprite(media_file, thumbs_dir / f"{wid}-preview.jpg", kind)
     probed = probe_media(media_file, kind)
 
     release_base = f"https://github.com/{repo}/releases/download/wallpapers"
@@ -279,6 +304,8 @@ def build_entry(
         "depth_url": None,
         "depth_sha256": None,
         "thumb_url": f"{raw_base}/{thumb_rel}",
+        "preview_url": f"{raw_base}/{preview_rel}" if has_preview else None,
+        "preview_frames": 12 if has_preview else 0,
         "created_at": int(time.time()),
     }
 

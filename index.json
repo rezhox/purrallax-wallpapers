@@ -19,7 +19,9 @@
       "depth_url": null,
       "depth_sha256": null,
       "thumb_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/minecraft-sunset-abd3cd4f.jpg",
-      "created_at": 1798620371
+      "created_at": 1798620371,
+      "preview_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/minecraft-sunset-abd3cd4f-preview.jpg",
+      "preview_frames": 12
     },
     {
       "id": "white-toyota-drifting-ca3b148e",
@@ -39,7 +41,9 @@
       "depth_url": null,
       "depth_sha256": null,
       "thumb_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/white-toyota-drifting-ca3b148e.jpg",
-      "created_at": 1798620371
+      "created_at": 1798620371,
+      "preview_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/white-toyota-drifting-ca3b148e-preview.jpg",
+      "preview_frames": 12
     }
   ]
 }
