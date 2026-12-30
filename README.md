@@ -11,3 +11,6 @@ Public, moderated catalog for [Purrallax](https://github.com/rezhox/purrallax-wa
 ## Client Feed URL
 - Raw catalog: `https://raw.githubusercontent.com/<owner>/<repo>/main/index.json`
 - CDN (optional for high traffic): `https://cdn.jsdelivr.net/gh/<owner>/<repo>@main/index.json`
+
+## Removal Requests
+Submissions must be original, openly licensed (CC0/CC-BY), or shared with the creator's permission. If you own the rights to any listed wallpaper and want it removed, open an issue with the wallpaper ID and it will be removed promptly.
