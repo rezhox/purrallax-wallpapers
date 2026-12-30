@@ -170,6 +170,45 @@ def make_thumbnail(media_path: Path, thumb_path: Path, kind: str) -> None:
     subprocess.run(cmd, check=True, timeout=60)
 
 
+def probe_media(media_path: Path, kind: str) -> dict:
+    meta = {"width": None, "height": None, "fps": None, "aspect": "landscape"}
+    try:
+        out = subprocess.check_output(
+            [
+                "ffprobe", "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate",
+                "-of", "json", str(media_path),
+            ],
+            timeout=15,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        streams = json.loads(out).get("streams", [])
+        if streams:
+            s = streams[0]
+            w = int(s.get("width") or 0) or None
+            h = int(s.get("height") or 0) or None
+            meta["width"] = w
+            meta["height"] = h
+            if w and h:
+                ratio = w / h
+                if ratio >= 1.15:
+                    meta["aspect"] = "landscape"
+                elif ratio <= 0.87:
+                    meta["aspect"] = "portrait"
+                else:
+                    meta["aspect"] = "square"
+            if kind == "video":
+                fr = s.get("avg_frame_rate") or s.get("r_frame_rate") or ""
+                if "/" in fr:
+                    n, d = fr.split("/", 1)
+                    if float(d) > 0:
+                        meta["fps"] = round(float(n) / float(d))
+    except Exception:
+        pass
+    return meta
+
+
 def sha256_hex(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -217,6 +256,7 @@ def build_entry(
 
     thumb_rel = f"thumbs/{wid}.jpg"
     make_thumbnail(media_file, thumbs_dir / f"{wid}.jpg", kind)
+    probed = probe_media(media_file, kind)
 
     release_base = f"https://github.com/{repo}/releases/download/wallpapers"
     raw_base = f"https://raw.githubusercontent.com/{repo}/main"
@@ -226,6 +266,11 @@ def build_entry(
         "title": title,
         "author": author,
         "kind": kind,
+        "width": probed["width"],
+        "height": probed["height"],
+        "fps": probed["fps"],
+        "aspect": probed["aspect"],
+        "upvotes": 0,
         "media_filename": media_asset,
         "media_url": f"{release_base}/{media_asset}",
         "media_size": len(media_bytes),
