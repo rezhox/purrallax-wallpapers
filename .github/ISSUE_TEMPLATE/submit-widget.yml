@@ -1,0 +1,47 @@
+name: Submit Widget
+description: Submit a Rainmeter-compatible widget (.rmskin or .ini) for review.
+title: "[Widget]: "
+labels: ["widget-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Widget Name
+      placeholder: Minimal Clock
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      placeholder: Clean digital clock and date widget.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: MIT / CC0 / CC-BY-4.0
+    validations:
+      required: true
+  - type: textarea
+    id: archive
+    attributes:
+      label: Widget file (.rmskin or .ini)
+      description: Drag and drop your .rmskin package (recommended if it bundles fonts/PNGs) or single .ini file here. No .exe, .dll, or Lua scripts.
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Preview PNG (optional)
+      description: Transparent PNG screenshot or preview generated with `purrallax-widgets --preview`.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: I own the rights or have permission to share this widget and any bundled fonts/images publicly.
+          required: true
+        - label: This submission contains no executable code, DLL plugins, or malicious scripts.
+          required: true
