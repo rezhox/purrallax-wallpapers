@@ -2,6 +2,28 @@
   "version": 1,
   "wallpapers": [
     {
+      "id": "katana-forest-a22a78cc",
+      "title": "Katana Forest",
+      "author": "rezhox",
+      "kind": "video",
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "aspect": "portrait",
+      "upvotes": 0,
+      "media_filename": "katana-forest-a22a78cc.mp4",
+      "media_url": "https://github.com/rezhox/purrallax-wallpapers/releases/download/wallpapers/katana-forest-a22a78cc.mp4",
+      "media_size": 3071596,
+      "media_sha256": "a22a78ccaf87ce05ac51504b70388c471aa037d824d542b2df63893d1c9bb075",
+      "depth_filename": null,
+      "depth_url": null,
+      "depth_sha256": null,
+      "thumb_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/katana-forest-a22a78cc.jpg",
+      "preview_url": "https://raw.githubusercontent.com/rezhox/purrallax-wallpapers/main/thumbs/katana-forest-a22a78cc-preview.jpg",
+      "preview_frames": 12,
+      "created_at": 1798693320
+    },
+    {
       "id": "minecraft-sunset-abd3cd4f",
       "title": "Minecraft Sunset",
       "author": "rezhox",
