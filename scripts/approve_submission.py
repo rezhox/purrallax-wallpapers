@@ -156,14 +156,20 @@ def download_https(url: str, max_bytes: int) -> bytes:
         return b"".join(chunks)
 
 
-def make_thumbnail(media_path: Path, thumb_path: Path, kind: str) -> None:
+def make_thumbnail(media_path: Path, thumb_path: Path, kind: str, aspect: str = "landscape") -> None:
     thumb_path.parent.mkdir(parents=True, exist_ok=True)
+    if aspect == "portrait":
+        tw, th = 360, 640
+    elif aspect == "square":
+        tw, th = 512, 512
+    else:
+        tw, th = 640, 400
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(media_path)]
     if kind == "video":
         cmd += ["-ss", "00:00:00.5"]
     cmd += [
         "-frames:v", "1",
-        "-vf", "scale=640:400:force_original_aspect_ratio=increase,crop=640:400",
+        "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th}",
         "-q:v", "4",
         str(thumb_path),
     ]
@@ -209,9 +215,16 @@ def probe_media(media_path: Path, kind: str) -> dict:
     return meta
 
 
-def make_preview_sprite(media_path: Path, sprite_path: Path, kind: str, frames: int = 12, fw: int = 384, fh: int = 240) -> bool:
+def make_preview_sprite(media_path: Path, sprite_path: Path, kind: str, frames: int = 12, fw: int | None = None, fh: int | None = None, aspect: str = "landscape") -> bool:
     if kind != "video":
         return False
+    if fw is None or fh is None:
+        if aspect == "portrait":
+            fw, fh = 225, 400
+        elif aspect == "square":
+            fw, fh = 320, 320
+        else:
+            fw, fh = 384, 240
     sprite_path.parent.mkdir(parents=True, exist_ok=True)
     dur = 0.0
     try:
@@ -277,11 +290,11 @@ def build_entry(
     media_file = assets_dir / media_asset
     media_file.write_bytes(media_bytes)
 
-    thumb_rel = f"thumbs/{wid}.jpg"
-    make_thumbnail(media_file, thumbs_dir / f"{wid}.jpg", kind)
-    preview_rel = f"thumbs/{wid}-preview.jpg"
-    has_preview = make_preview_sprite(media_file, thumbs_dir / f"{wid}-preview.jpg", kind)
     probed = probe_media(media_file, kind)
+    thumb_rel = f"thumbs/{wid}.jpg"
+    make_thumbnail(media_file, thumbs_dir / f"{wid}.jpg", kind, aspect=probed["aspect"])
+    preview_rel = f"thumbs/{wid}-preview.jpg"
+    has_preview = make_preview_sprite(media_file, thumbs_dir / f"{wid}-preview.jpg", kind, aspect=probed["aspect"])
 
     release_base = f"https://github.com/{repo}/releases/download/wallpapers"
     raw_base = f"https://raw.githubusercontent.com/{repo}/main"
